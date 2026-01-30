@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Contacts Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div>
+                    <h1>My Contacts</h1>
+                    <p id="welcomeMessage">Welcome back!</p>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-container">
+                <div class="dashboard-actions">
+                    <button id="addContactBtn" class="btn btn-primary">
+                        + Add New Contact
+                    </button>
+                </div>
+
+                <!-- Contact Form (Hidden by default) -->
+                <div id="contactFormContainer" class="contact-form-container" style="display: none;">
+                    <div class="contact-form-card">
+                        <h2 id="formTitle">Add New Contact</h2>
+                        
+                        <div id="formError" class="error-message" style="display: none;"></div>
+
+                        <form id="contactForm" class="contact-form">
+                            <input type="hidden" id="contactId">
+                            
+                            <div class="form-group">
+                                <label for="contactName">Name *</label>
+                                <input 
+                                    type="text" 
+                                    id="contactName" 
+                                    name="name" 
+                                    placeholder="John Doe" 
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input 
+                                    type="email" 
+                                    id="contactEmail" 
+                                    name="email" 
+                                    placeholder="john@example.com"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactPhone">Phone</label>
+                                <input 
+                                    type="tel" 
+                                    id="contactPhone" 
+                                    name="phone" 
+                                    placeholder="+1 (555) 123-4567"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactAddress">Address</label>
+                                <textarea 
+                                    id="contactAddress" 
+                                    name="address" 
+                                    placeholder="123 Main St, City, State, ZIP"
+                                    rows="3"
+                                ></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" id="cancelBtn" class="btn btn-secondary">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    Add Contact
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading">Loading contacts...</div>
+
+                <!-- Contacts List -->
+                <div id="contactsList" class="contact-list" style="display: none;"></div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-state-icon">📇</div>
+                    <h3>No contacts yet</h3>
+                    <p>Start by adding your first contact!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
